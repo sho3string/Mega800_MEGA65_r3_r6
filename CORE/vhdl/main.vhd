@@ -622,11 +622,19 @@ begin
 
       PS2_KEY                 => ps2_key,
 
-      -- analog joysticks - TO DO
-      JOY1X                   => (others => '0'),
-      JOY1Y                   => (others => '0'),
-      JOY2X                   => (others => '0'),
-      JOY2Y                   => (others => '0'),
+      -- Paddles: wired like a real Atari, no mode to select. The POT lines of
+      -- both MEGA65 ports always feed POKEY (POT X / pin 9 = paddle A,
+      -- POT Y / pin 5 = paddle B); the paddle buttons arrive on the left/right
+      -- lines through JOY1/JOY2 below, as on real hardware. An empty port reads
+      -- the maximum value, as on a real Atari.
+      -- The core takes a signed value and maps +127 to the lowest POT reading
+      -- (pot_from_signed, reverse = 1); xor x"7F" turns the M2M count
+      -- (0 = lowest resistance) into that, so low resistance = low POT value.
+      POT_DIRECT              => '1',
+      JOY1X                   => pot1_x_i xor x"7F",
+      JOY1Y                   => pot1_y_i xor x"7F",
+      JOY2X                   => pot2_x_i xor x"7F",
+      JOY2Y                   => pot2_y_i xor x"7F",
       JOY3X                   => (others => '0'),
       JOY3Y                   => (others => '0'),
       JOY4X                   => (others => '0'),

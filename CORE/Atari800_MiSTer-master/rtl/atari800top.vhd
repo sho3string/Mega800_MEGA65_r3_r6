@@ -128,6 +128,7 @@ PORT
 	JOY4X      : IN  STD_LOGIC_VECTOR(7 downto 0);
 	JOY4Y      : IN  STD_LOGIC_VECTOR(7 downto 0);
 
+	POT_DIRECT : IN  STD_LOGIC := '0';  -- Mega800: '1' = POT inputs of ports 1/2 always come from JOY1X/Y, JOY2X/Y (real paddles)
 	JOY1       : IN  STD_LOGIC_VECTOR(13 DOWNTO 0);
 	JOY2       : IN  STD_LOGIC_VECTOR(13 DOWNTO 0);
 	JOY3       : IN  STD_LOGIC_VECTOR(13 DOWNTO 0);
@@ -333,15 +334,15 @@ begin
 end process;
 
 JOY1_n <= '1'&not(JOY1(8)&JOY1(7))&"11" when paddle_1(0) = '1' else not(JOY1(4)&JOY1(0)&JOY1(1)&JOY1(2)&JOY1(3)); --FRLDU
-JOY1_X <= JOY1X when paddle_1(0) = '1' else X"80" when (paddle_1(1) = '0' or JOY1(5) = '1') else X"70";
-JOY1_Y <= JOY1Y when paddle_1(0) = '1' else X"80" when (paddle_1(2) = '0' or JOY1(6) = '1') else X"70";
+JOY1_X <= JOY1X when paddle_1(0) = '1' or POT_DIRECT = '1' else X"80" when (paddle_1(1) = '0' or JOY1(5) = '1') else X"70";
+JOY1_Y <= JOY1Y when paddle_1(0) = '1' or POT_DIRECT = '1' else X"80" when (paddle_1(2) = '0' or JOY1(6) = '1') else X"70";
 
 JOY2_n <=
 	"1111"&tape_pwm_out when (pwm_act = '1') and (TAPE_PWM_CONFIG = tape_pwm_config_turbod) else
 	'1'&tape_pwm_out&"111" when (pwm_act = '1') and ((TAPE_PWM_CONFIG = tape_pwm_config_kso) or (TAPE_PWM_CONFIG = tape_pwm_config_kso2)) else
 	'1'&not(JOY2(8)&JOY2(7))&"11" when paddle_2(0) = '1' else not(JOY2(4)&JOY2(0)&JOY2(1)&JOY2(2)&JOY2(3)); --FRLDU
-JOY2_X <= JOY2X when paddle_2(0) = '1' else X"80" when (paddle_2(1) = '0' or JOY2(5) = '1') else X"70";
-JOY2_Y <= JOY2Y when paddle_2(0) = '1' else X"80" when (paddle_2(2) = '0' or JOY2(6) = '1') else X"70";
+JOY2_X <= JOY2X when paddle_2(0) = '1' or POT_DIRECT = '1' else X"80" when (paddle_2(1) = '0' or JOY2(5) = '1') else X"70";
+JOY2_Y <= JOY2Y when paddle_2(0) = '1' or POT_DIRECT = '1' else X"80" when (paddle_2(2) = '0' or JOY2(6) = '1') else X"70";
 
 JOY3_n <= '1'&not(JOY3(8)&JOY3(7))&"11" when paddle_3(0) = '1' else not(JOY3(4)&JOY3(0)&JOY3(1)&JOY3(2)&JOY3(3)); --FRLDU
 JOY3_X <= JOY3X when paddle_3(0) = '1' else X"80" when (paddle_3(1) = '0' or JOY3(5) = '1') else X"70";

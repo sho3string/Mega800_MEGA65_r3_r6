@@ -317,7 +317,7 @@ constant OPTM_S_SAVING     : string := "<Saving>";          -- the internal writ
 --             Do use a lower case \n. If you forget one of them or if you use upper case, you will run into undefined behavior.
 --          2. Start each line that contains an actual menu item (multi- or single-select) with a Space character,
 --             otherwise you will experience visual glitches.
-constant OPTM_SIZE         : natural := 75;  -- amount of items including empty lines:
+constant OPTM_SIZE         : natural := 77;  -- amount of items including empty lines:
                                              -- needs to be equal to the number of lines in OPTM_ITEMS and amount of items in OPTM_GROUPS
                                              -- IMPORTANT: If SAVE_SETTINGS is true and OPTM_SIZE changes: Make sure to re-generate and
                                              -- and re-distribute the config file. You can make a new one using M2M/tools/make_config.sh
@@ -362,6 +362,8 @@ constant OPTM_ITEMS : string :=
    " VBXE: $D740\n" &
    " Fix VBXE NTSC bug\n" &
    " Load VBXE Palette:%s\n" &
+   "\n" &
+   " Commodore paddles\n" &
    "\n" &
    " 400/800 OS: 10K\n" &
    " 400/800 OS: 16K\n" &
@@ -431,6 +433,7 @@ constant OPTM_G_VBXE_NTSC_FIX     : integer := 18;
 constant OPTM_G_LOAD_VBXE_PALETTE : integer := 19;
 constant OPTM_G_CAS               : integer := 20;
 constant OPTM_G_LOAD_CART         : integer := 21;
+constant OPTM_G_PADDLE_C64        : integer := 22;
 
 -- !!! DO NOT TOUCH !!!
 type OPTM_GTYPE is array (0 to OPTM_SIZE - 1) of integer range 0 to 2**OPTM_GTC- 1;
@@ -473,6 +476,8 @@ constant OPTM_GROUPS : OPTM_GTYPE := (
                                        OPTM_G_VBXE,                                           -- VBXE: $D740
                                        OPTM_G_VBXE_NTSC_FIX + OPTM_G_SINGLESEL,               -- Fix VBXE NTSC bug
                                        OPTM_G_LOAD_VBXE_PALETTE + OPTM_G_LOAD_ROM,            -- Load VBXE Palette:%s
+                                       OPTM_G_LINE,
+                                       OPTM_G_PADDLE_C64 + OPTM_G_SINGLESEL,                  -- Commodore paddles
                                        OPTM_G_LINE,
                                        OPTM_G_OS800_TYPE + OPTM_G_STDSEL,                     -- 400/800 OS: 10K
                                        OPTM_G_OS800_TYPE,                                     -- 400/800 OS: 16K

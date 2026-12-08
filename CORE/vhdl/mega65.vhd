@@ -49,6 +49,7 @@ port (
 
    -- Flip joystick ports
    qnice_flip_joyports_o   : out std_logic;
+   qnice_paddle_atari_o    : out std_logic_vector(1 downto 0);  -- '1': measure Atari CX30 paddles; bit 0 = port 1, bit 1 = port 2
 
    -- On-Screen-Menu selections
    qnice_osm_control_i     : in  std_logic_vector(255 downto 0);
@@ -817,6 +818,12 @@ begin
 
    -- Flip joystick ports (i.e. the joystick in port 2 is used as joystick 1 and vice versa)
    qnice_flip_joyports_o      <= '0';
+
+   -- Paddle measurement for both ports. Atari CX30 paddles (1 MOhm, default): the
+   -- framework measures twice as long and halves the result (mouse_input.vhdl,
+   -- sy2002, C64 core issue #193), so a full turn covers 0..255. Commodore paddles
+   -- (470 kOhm) already cover 0..255 with the normal measurement.
+   qnice_paddle_atari_o       <= "00" when qnice_osm_control_i(C_MENU_PADDLES_C64) = '1' else "11";
    
    
    ---------------------------------------------------------------------------------------------

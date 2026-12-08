@@ -41,32 +41,33 @@ constant C_MENU_MACHINE_800     : natural := 27;
 
                                                  ------------------------------------------
                                                  -- RAM_SELECT    400/800        XL/XE
-constant C_MENU_RAM_8_64        : natural := 47; -- 000           8K             64K
-constant C_MENU_RAM_16_128      : natural := 48; -- 001           16K            128K
-constant C_MENU_RAM_32_320C     : natural := 49; -- 010           32K            320K Compy
-constant C_MENU_RAM_48_320R     : natural := 50; -- 011           48K            320K Rambo
-constant C_MENU_RAM_52_576C     : natural := 51; -- 100           52K            576K Compy
-constant C_MENU_RAM_AX_576R     : natural := 52; -- 101           48K+4MB Axlon  576K Rambo
-constant C_MENU_RAM_1088R       : natural := 53; -- 110           -              1088K Rambo
-constant C_MENU_RAM_4M_AXLON    : natural := 54; -- 111           -              4MB Axlon
+constant C_MENU_RAM_8_64        : natural := 49; -- 000           8K             64K
+constant C_MENU_RAM_16_128      : natural := 50; -- 001           16K            128K
+constant C_MENU_RAM_32_320C     : natural := 51; -- 010           32K            320K Compy
+constant C_MENU_RAM_48_320R     : natural := 52; -- 011           48K            320K Rambo
+constant C_MENU_RAM_52_576C     : natural := 53; -- 100           52K            576K Compy
+constant C_MENU_RAM_AX_576R     : natural := 54; -- 101           48K+4MB Axlon  576K Rambo
+constant C_MENU_RAM_1088R       : natural := 55; -- 110           -              1088K Rambo
+constant C_MENU_RAM_4M_AXLON    : natural := 56; -- 111           -              4MB Axlon
 constant C_MENU_VBXE_DISABLED   : natural := 29;
 constant C_MENU_VBXE_D640       : natural := 30;
 constant C_MENU_VBXE_D740       : natural := 31;
 constant C_MENU_VBXE_NTSC_FIX   : natural := 32;
+constant C_MENU_PADDLES_C64     : natural := 35;   -- on: Commodore paddles (470 kOhm), off: Atari CX30 (1 MOhm)
 
-constant C_MENU_OS800_10K       : natural := 35;
-constant C_MENU_OS800_16K       : natural := 36;
-constant C_MENU_OS_LOAD_16K     : natural := 38;
-constant C_MENU_OS_LOAD_10K     : natural := 39;
-constant C_MENU_BASIC_LOAD      : natural := 40;
+constant C_MENU_OS800_10K       : natural := 37;
+constant C_MENU_OS800_16K       : natural := 38;
+constant C_MENU_OS_LOAD_16K     : natural := 40;
+constant C_MENU_OS_LOAD_10K     : natural := 41;
+constant C_MENU_BASIC_LOAD      : natural := 42;
 
-constant C_MENU_VGA_STANDARD    : natural := 59;
-constant C_MENU_VGA_15KHZHSVS   : natural := 63;
-constant C_MENU_VGA_15KHZCS     : natural := 64;
-constant C_MENU_KBD_ATARI       : natural := 68;
-constant C_MENU_KBD_MEGA65      : natural := 69;
-constant C_MENU_PAL             : natural := 71;
-constant C_MENU_CLIP_SIDES      : natural := 72;
+constant C_MENU_VGA_STANDARD    : natural := 61;
+constant C_MENU_VGA_15KHZHSVS   : natural := 65;
+constant C_MENU_VGA_15KHZCS     : natural := 66;
+constant C_MENU_KBD_ATARI       : natural := 70;
+constant C_MENU_KBD_MEGA65      : natural := 71;
+constant C_MENU_PAL             : natural := 73;
+constant C_MENU_CLIP_SIDES      : natural := 74;
 
 
 ----------------------------------------------------------------------------------------------------------
