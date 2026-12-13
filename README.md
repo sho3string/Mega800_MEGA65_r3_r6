@@ -1,10 +1,12 @@
-# Atari 800/XL/XE Core for MEGA65 — Alpha V3 Release
+# Atari 800/XL/XE Core for MEGA65 — Alpha V4 Release
 
 This is an **Alpha release** of the Atari 8-bit computer core for the MEGA65.  
 The core is based on the MiSTer Atari800 implementation and has been adapted to run within the MiSTer2MEGA65 framework.  
 This release is intended for testing. Although a substantial amount of software is already working, compatibility is not yet expected to be complete.  
 
-Alpha V3 is available for both **MEGA65 R3** and **MEGA65 R6** boards. Both builds use the same HyperRAM-based memory design.
+Alpha V4 is available for both **MEGA65 R3** and **MEGA65 R6** boards. Both builds use the same HyperRAM-based memory design.
+
+**Why is this still an Alpha?** The core has stayed at Alpha because very little test feedback has come in so far. It will move to Beta once enough people have tried it on real hardware and reported what works and what doesn't. If you use the core, please send a report, even if everything worked. See **Reporting Problems** below.
 
 
 ## Overview
@@ -20,7 +22,16 @@ MiSTer Atari 800 Core - woj76,sorgelig,claude & carlosbravoa
  * https://github.com/MiSTer-devel/Atari800_MiSTer  
 
 
-## What's New in Alpha V3
+## What's New in Alpha V4
+
+- **Paddle support**
+  - Both **Atari paddles** and **Commodore paddles** can be used in the MEGA65 joystick ports.
+  - Paddle games such as Kaboom!, Super Breakout and Night Driver can now be played.
+  - Paddle support is based on the MiSTer2MEGA65 paddle changes by sy2002.
+
+See **Paddle Support** below for details.
+
+## Changes in Alpha V3
 
 - **Extended memory moved to HyperRAM**, enabling much larger memory configurations:
   - 576K Compy, 576K Rambo and 1088K Rambo
@@ -35,12 +46,12 @@ MiSTer Atari 800 Core - woj76,sorgelig,claude & carlosbravoa
 - **Loading an XEX unplugs any cartridge**, so the XEX starts on a clean machine.
 - **File browser fix** from MiSTer2MEGA65 issue #84: folders whose directory exactly fills its clusters on the SD card no longer stop browsing with "Error code: 2704".
 
-**Important: delete your old `a8cfg` file** in `/Atari800/` before using Alpha V3 (or replace it with the one supplied with this release). The menu layout has changed, so an old configuration file no longer matches.
+**Important: delete your old `a8cfg` file** in `/Atari800/` when upgrading (or replace it with the one supplied with this release). The menu layout has changed between releases, so an old configuration file may no longer match.
 
 
 ## Current Features
 
-Alpha V3 currently supports:
+Alpha V4 currently supports:
 
 - Atari **XL/XE** machine mode
 - Atari **400/800** machine mode
@@ -50,10 +61,11 @@ Alpha V3 currently supports:
 - XEX executable loading
 - **Cartridge images (`.car`, `.rom`, `.bin`) up to 1 MB**
 - MEGA65 joystick support
+- **Atari and Commodore paddle support**
 - Atari / MEGA65 keyboard mapping modes
 - Configurable Atari RAM, from 8K up to **1088K Rambo** and **4MB Axlon**
 - Clip sides
-- 15Khz or 31Khz analog video out support
+- 15 kHz or 31 kHz analogue video out support
 - RTC support
 - VBXE options
 - Cold and warm reset controls
@@ -247,7 +259,7 @@ Some Atari software is not compatible with expanded memory configurations and ma
 
 For example:
 
-A version of `BountyBob.xex` that I tested requires the **64 KB** configuration and does not work correctly with more than 64Kb of ram.  
+A version of `BountyBob.xex` that I tested requires the **64 KB** configuration and does not work correctly with more than 64 KB of RAM.  
 
 If a game or XEX fails to load, crashes, hangs, or behaves unexpectedly in XL/XE mode, try changing the RAM configuration to:
 
@@ -626,7 +638,9 @@ Some software uses Atari console keys during startup, intros or gameplay, so the
 
 ---
 
-# Joystick Support
+# Joystick and Paddle Support
+
+## Joysticks
 
 The MEGA65 joystick ports are connected to the Atari joystick inputs.
 
@@ -640,7 +654,25 @@ Standard digital Atari joystick operation is supported, including:
 
 Joystick input is routed through the Atari PIA/GTIA-side input handling as appropriate.
 
-Some Atari software also uses paddle/POT inputs or additional buttons. Support for software relying on unusual analogue or additional-button configurations is not supported yet.
+## Paddles (New in Alpha V4)
+
+Paddles are read through the MEGA65's analogue (POT) inputs on the joystick ports and passed to the Atari's POKEY POT inputs. Paddles come in pairs, so each MEGA65 port provides two paddles:
+
+| MEGA65 port | Atari paddles      |
+| ----------- | ------------------ |
+| Port 1      | Paddle 0, Paddle 1 |
+| Port 2      | Paddle 2, Paddle 3 |
+
+On a real Atari, the paddle fire buttons are read through the joystick direction lines. The core does the same, so paddle buttons work in software that expects them.
+
+Both paddle types are supported:
+
+- **Atari paddles** — the original Atari CX30 paddles.
+- **Commodore paddles** — for example C64/VIC-20 paddles, which are easier to find for many MEGA65 owners.
+
+Atari and Commodore paddles use different potentiometer values, so the range of movement may not match exactly between the two. Please report any game where the paddle cannot reach the full width of the screen, or where the movement is jittery.
+
+Software that needs other analogue controllers (such as the Atari trackball or touch tablet) or additional buttons is not supported yet.
 
 ---
 
@@ -740,7 +772,7 @@ If a disk refuses to boot correctly in XL/XE mode, trying **F1 + F11** is worthw
 
 # Current Limitations
 
-No PBI or paddle support.  
+No PBI support. Analogue controllers other than paddles (trackball, touch tablet, light pen) are not supported.  
 
 ### Cartridges
 
@@ -799,6 +831,7 @@ Testing is particularly useful in the following areas:
 - XEX files containing INIT routines
 - cracktros/intros requiring START or other input
 - joystick-controlled games
+- **paddle games**, with Atari paddles and with Commodore paddles, in both ports
 - keyboard-controlled software
 - PAL software
 - NTSC software
@@ -828,6 +861,7 @@ When reporting a compatibility issue, please include as much of the following as
 - Any error message shown in the OSD
 - Whether the software reaches its title screen
 - Whether keyboard/joystick input works
+- **For paddle games:** whether you used Atari or Commodore paddles, which port, and whether the full range of movement and the fire button work
 - Whether additional disk loading works
 - Whether the same image works on the MiSTer Atari800 core
 
@@ -839,7 +873,9 @@ For XEX problems, also mention whether the file contains an intro/cracktro or ap
 
 The main focus of the Alpha releases is getting the fundamental Atari 8-bit experience working reliably on the MEGA65:
 
-**XL/XE and 400/800 machine operation, ATR disk access, CAS cassette loading, XEX loading, cartridges, keyboard and joystick input, PAL/NTSC operation, and the associated boot/reset behaviour.**
+**XL/XE and 400/800 machine operation, ATR disk access, CAS cassette loading, XEX loading, cartridges, keyboard, joystick and paddle input, PAL/NTSC operation, and the associated boot/reset behaviour.**
+
+Alpha V4 adds paddle support for both Atari and Commodore paddles. The core remains an Alpha because of limited test feedback so far; reports from users are what will move it to Beta.
 
 Alpha V3 moves the Atari's extended memory into HyperRAM. This frees on-chip RAM and makes the large memory configurations possible (up to 1088K Rambo and 4MB Axlon), while a cache and a modified address decoder keep the display glitch-free.
 

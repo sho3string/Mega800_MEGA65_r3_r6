@@ -1,3 +1,42 @@
+Alpha V4 - December 13, 2026
+============================
+
+Atari 800/XL/XE core for MEGA65 R3 and R6. Both builds use the same
+HyperRAM-based memory design.
+
+This release stays at Alpha because there has been little test feedback so
+far. Please report what works as well as what doesn't.
+
+**If upgrading, delete your old `a8cfg` in `/Atari800/` (or replace it with
+the one supplied with this release).**
+
+Improvements
+------------
+
+* Paddle support, based on the MiSTer2MEGA65 paddle changes by sy2002.
+  Both Atari paddles and Commodore paddles can be used in the MEGA65
+  joystick ports.
+
+* Each port provides a pair of paddles: port 1 drives paddles 0 and 1,
+  port 2 drives paddles 2 and 3. The paddle fire buttons are read through
+  the joystick direction lines, as on a real Atari.
+
+Known limitations
+-----------------
+
+* No PBI support.
+* No support for other analogue controllers (trackball, touch tablet,
+  light pen).
+* Atari and Commodore paddles use different potentiometer values, so the
+  range of movement may differ slightly between the two.
+* Cartridges larger than 1 MB (MegaCart 2/4 MB, MegaMax) are not supported.
+* Raw OSS dumps must be converted to `.car`. Corina cartridges are not
+  supported. There is no cartridge eject option.
+* 4MB Axlon banks through `$CFFF`; PORTB-only software sees no extended RAM
+  in that mode (as on real hardware).
+* XEX loading targets XL/XE mode only.
+
+
 Alpha V3 - November 25, 2026
 ============================
 
