@@ -1051,6 +1051,7 @@ begin
     
           elsif vbxe_enabled = '1' and
             (vbxe_enabled_prev = '0' or
+             atr_boot_reset = '1' or  -- F11 cold reset: back to the loaded palette
              atari_vbxe_palette_reload_i = '1') then
     
              -- Start at ACT byte 0: palette 0 red.
@@ -1084,12 +1085,17 @@ begin
                    case to_integer(vbxe_palette_addr) mod 3 is
                       when 0 =>
                          vbxe_palette_rgb <= "001";
+                         -- Step the index with RED, not with BLUE: the write
+                         -- strobe is registered, so stepping it together with
+                         -- BLUE would write BLUE to the next palette entry.
+                         if vbxe_palette_addr /= 0 then
+                            vbxe_palette_index <=
+                               std_logic_vector(unsigned(vbxe_palette_index) + 1);
+                         end if;
                       when 1 =>
                          vbxe_palette_rgb <= "010";
                       when 2 =>
                          vbxe_palette_rgb <= "100";
-                         vbxe_palette_index <=
-                            std_logic_vector(unsigned(vbxe_palette_index) + 1);
                       when others =>
                          null;
                    end case;

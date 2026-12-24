@@ -374,7 +374,14 @@ begin
                     
                             else
 
-                                atr_boot_dma_addr <= atr_boot_dma_addr + 1;
+                                -- Skip $D600-$D7FF: there is no RAM there, and the
+                                -- writes would reach the VBXE registers and change
+                                -- its palette.
+                                if atr_boot_dma_addr = x"D5FF" then
+                                   atr_boot_dma_addr <= x"D800";
+                                else
+                                   atr_boot_dma_addr <= atr_boot_dma_addr + 1;
+                                end if;
                                 atr_boot_state <= ATR_BOOT_WRITE_START;
                             
                             end if;
