@@ -1,3 +1,40 @@
+Alpha V5 - December 25, 2026
+============================
+
+Atari 800/XL/XE core for MEGA65 R3 and R6.
+
+This is a bug-fix release for VBXE.
+
+Bug fixes
+---------
+
+* VBXE palettes (`.act`) loaded with the blue values one colour too far, so
+  dark blue could show as bright blue and greys could look slightly yellow.
+  The palette files themselves were fine and have not changed.
+
+* A cold boot (F11) also wrote to the VBXE registers while clearing memory,
+  which could turn black into bright blue until the palette was loaded again
+  from the menu. The cold boot now skips `$D600-$D7FF`.
+
+* A cold boot now reloads the VBXE palette, so colours left behind by the
+  previous program are cleared.
+
+Known limitations
+-----------------
+
+* No PBI support.
+* No support for other analogue controllers (trackball, touch tablet,
+  light pen).
+* Atari and Commodore paddles use different potentiometer values, so the
+  range of movement may differ slightly between the two.
+* Cartridges larger than 1 MB (MegaCart 2/4 MB, MegaMax) are not supported.
+* Raw OSS dumps must be converted to `.car`. Corina cartridges are not
+  supported. There is no cartridge eject option.
+* 4MB Axlon banks through `$CFFF`; PORTB-only software sees no extended RAM
+  in that mode (as on real hardware).
+* XEX loading targets XL/XE mode only.
+
+
 Alpha V4 - December 13, 2026
 ============================
 

@@ -1,10 +1,10 @@
-# Atari 800/XL/XE Core for MEGA65 — Alpha V4 Release
+# Atari 800/XL/XE Core for MEGA65 — Alpha V5 Release
 
 This is an **Alpha release** of the Atari 8-bit computer core for the MEGA65.  
 The core is based on the MiSTer Atari800 implementation and has been adapted to run within the MiSTer2MEGA65 framework.  
 This release is intended for testing. Although a substantial amount of software is already working, compatibility is not yet expected to be complete.  
 
-Alpha V4 is available for both **MEGA65 R3** and **MEGA65 R6** boards. Both builds use the same HyperRAM-based memory design.
+Alpha V5 is available for both **MEGA65 R3** and **MEGA65 R6** boards. Both builds use the same HyperRAM-based memory design.
 
 **Why is this still an Alpha?** The core has stayed at Alpha because very little test feedback has come in so far. It will move to Beta once enough people have tried it on real hardware and reported what works and what doesn't. If you use the core, please send a report, even if everything worked. See **Reporting Problems** below.
 
@@ -22,7 +22,14 @@ MiSTer Atari 800 Core - woj76,sorgelig,claude & carlosbravoa
  * https://github.com/MiSTer-devel/Atari800_MiSTer  
 
 
-## What's New in Alpha V4
+## What's New in Alpha V5
+
+Alpha V5 is a bug-fix release. It fixes two VBXE colour problems.
+
+- **VBXE palettes now load with the right colours.** Each colour was getting the blue value of the colour before it, so dark blue could show as bright blue and greys could look slightly yellow. This affected software that uses the standard VBXE palette. The `.act` files themselves were fine and have not changed.
+- **A cold boot (F11) no longer upsets the VBXE colours.** Clearing the memory during a cold boot also wrote to the VBXE registers, which could turn black into bright blue until the palette was loaded again from the menu. The cold boot now leaves those registers alone and reloads the palette, so colours left behind by the previous program are cleared too.
+
+## Changes in Alpha V4
 
 - **Paddle support**
   - Both **Atari paddles** and **Commodore paddles** can be used in the MEGA65 joystick ports.
@@ -51,7 +58,7 @@ See **Paddle Support** below for details.
 
 ## Current Features
 
-Alpha V4 currently supports:
+Alpha V5 currently supports:
 
 - Atari **XL/XE** machine mode
 - Atari **400/800** machine mode
@@ -744,6 +751,8 @@ The core emulates VBXE and provides the following configuration options:
 
   These palette files are only relevant when **VBXE is enabled** and are not required for the Atari's normal ANTIC/GTIA video output.
 
+  From Alpha V5, a cold boot (**F11**) reloads the palette that was loaded last.
+
 ---
 
 # Reset Behaviour
@@ -757,6 +766,8 @@ Two types of Atari reset are relevant.
 Performs a cold boot of the Atari.
 
 Use this when booting a newly mounted ATR or when software needs a complete restart.
+
+When VBXE is enabled, a cold boot also reloads the VBXE palette.
 
 ## Cold boot with OPTION
 
@@ -839,7 +850,7 @@ Testing is particularly useful in the following areas:
 - software using extended memory (watch for display glitches)
 - **cartridges**: standard, bank-switched (XEGS, Williams, Atarimax, MegaCart), OSS, and 1 MB multi-game cartridges
 - loading a cartridge, then an XEX, then another cartridge
-- VBXE software
+- VBXE software, including the colours after an **F11** cold boot
 - R3 and R6 boards
 
 ---
@@ -874,6 +885,8 @@ For XEX problems, also mention whether the file contains an intro/cracktro or ap
 The main focus of the Alpha releases is getting the fundamental Atari 8-bit experience working reliably on the MEGA65:
 
 **XL/XE and 400/800 machine operation, ATR disk access, CAS cassette loading, XEX loading, cartridges, keyboard, joystick and paddle input, PAL/NTSC operation, and the associated boot/reset behaviour.**
+
+Alpha V5 is a bug-fix release for VBXE: palettes load with the right colours, and a cold boot no longer changes them.
 
 Alpha V4 adds paddle support for both Atari and Commodore paddles. The core remains an Alpha because of limited test feedback so far; reports from users are what will move it to Beta.
 
