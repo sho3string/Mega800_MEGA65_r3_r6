@@ -27,6 +27,7 @@ set_false_path -from [get_clocks qnice_clk] -to [get_pins -hierarchical xex_core
 set_false_path -from [get_clocks qnice_clk] -to [get_pins -hierarchical rom_loaded_sync1_reg/D]
 set_false_path -from [get_clocks qnice_clk] -to [get_pins -hierarchical xex_core_pause_sync1_reg/D]
 set_false_path -from [get_clocks main_clk] -to [get_pins -hierarchical dma_ack_sync1_reg/D]
+set_false_path -from [get_clocks main_clk] -to [get_pins -hierarchical load_abort_sync1_reg/D]
 set_false_path -from [get_clocks qnice_clk] -to [get_pins -hierarchical {cart_mode_sync1_reg[*]/D}]
 set_false_path -from [get_clocks qnice_clk] -to [get_pins -hierarchical {cart_busy_sync1_reg/D}]
 

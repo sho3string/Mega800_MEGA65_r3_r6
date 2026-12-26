@@ -56,6 +56,7 @@ entity main is
       -----------------------------------------------------------------------
       xex_loader_mode_i       : in  std_logic;
       xex_reset_i             : in  std_logic;
+      xex_abort_o             : out std_logic;   -- Help key: abort a stuck XEX load
       cart1_select_i          : in  std_logic_vector(7 downto 0);  -- cartridge mode (cart_loader)
 
 -- MiSTer core main clock speed:
@@ -348,6 +349,7 @@ constant m65_f3            : integer := 5;  -- SELECT
 constant m65_f5            : integer := 6;  -- START
 constant m65_f7            : integer := 3;  -- RESET
 constant m65_f9            : integer := 68; -- HELP
+constant m65_help          : integer := 67; -- MEGA65 Help (M2M menu)
 constant m65_f11           : integer := 69; -- WARM RESET
 constant m65_f13           : integer := 70; -- COLD RESET
 constant m65_restore       : integer := 75; -- Pause
@@ -487,6 +489,10 @@ begin
         x"00" when atr_boot_dma_active = '1' else
         dma_data_i;
    
+   -- The keyboard only reaches the core while the Shell has it connected, which
+   -- includes the time an XEX is loading.
+   xex_abort_o <= not keyboard_n(m65_help);
+
    atari_reset_in <= (not keyboard_n(m65_f7)) or xex_reset_i or atr_boot_reset;
     
    atari_option_force_in <= (not keyboard_n(m65_f1));

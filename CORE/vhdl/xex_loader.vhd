@@ -32,6 +32,12 @@ entity xex_loader is
       dma_readback_i    : in  std_logic_vector(7 downto 0);
 
       -----------------------------------------------------------------------
+      -- User abort: MEGA65 Help key, active high, asynchronous (main_clk).
+      -- See C_ERR_ABORTED.
+      -----------------------------------------------------------------------
+      abort_i           : in  std_logic;
+
+      -----------------------------------------------------------------------
       -- Atari XEX loader control
       --
       -- core_reset_o is an Atari internal reset request. Route it to
@@ -77,8 +83,22 @@ architecture beh of xex_loader is
        1      => "Framework error    \n",
        2      => "Bad XEX segment    \n",
        3      => "Unexpected EOF     \n",
+       4      => "Cancelled with HELP\n",
        others => "Unknown error      \n"
     );
+
+
+   -- Reported when the user presses Help while the loader waits for the Atari.
+   --
+   -- An INIT routine that never returns (for example a VBXE game that prints
+   -- "needs a VBXE" and stops) leaves the loader waiting for the bootstrap.
+   -- Once the pending FIFO is full, the next file byte holds the QNICE bus in
+   -- WAIT, so the QNICE CPU itself is frozen and the menu cannot be opened.
+   -- There is no timeout, because an INIT routine may legitimately wait for
+   -- the user (cracktro). Instead Help aborts: ERROR_ST releases the bus,
+   -- drops the rest of the file and the Shell shows the error and the menu.
+   -- Only checked in the *_CHECK_ST states, where no DMA is outstanding.
+   constant C_ERR_ABORTED : std_logic_vector(3 downto 0) := x"4";
 
 
    ---------------------------------------------------------------------------
@@ -275,6 +295,9 @@ architecture beh of xex_loader is
    signal dma_ack_sync2 : std_logic := '0';
    signal dma_ack_seen  : std_logic := '0';
 
+   signal load_abort_sync1 : std_logic := '0';
+   signal load_abort_sync2 : std_logic := '0';
+
    signal dma_readback_reg : std_logic_vector(7 downto 0) := (others => '0');
 
 
@@ -450,6 +473,9 @@ begin
 
          dma_ack_sync1 <= dma_ack_toggle_i;
          dma_ack_sync2 <= dma_ack_sync1;
+
+         load_abort_sync1 <= abort_i;
+         load_abort_sync2 <= load_abort_sync1;
 
 
          --------------------------------------------------------------------
@@ -861,7 +887,12 @@ begin
 
                   when POLL_MAGIC_CHECK_ST =>
 
-                     if dma_readback_reg = x"60" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"60" then
                         state <= POLL_STATUS_REQ_ST;
                      else
                         state <= POLL_MAGIC_REQ_ST;
@@ -885,7 +916,12 @@ begin
 
                   when POLL_STATUS_CHECK_ST =>
 
-                     if dma_readback_reg = x"00" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"00" then
                         state <= WORD_LO_ST;
                      else
                         state <= POLL_MAGIC_REQ_ST;
@@ -1241,7 +1277,12 @@ begin
 
                   when WAIT_NEXT_MAGIC_CHECK_ST =>
 
-                     if dma_readback_reg = x"60" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"60" then
 
                         state <= WAIT_NEXT_STATUS_REQ_ST;
 
@@ -1281,7 +1322,12 @@ begin
 
                   when WAIT_NEXT_STATUS_CHECK_ST =>
 
-                     if dma_readback_reg = x"00" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"00" then
 
                         -- INIT returned. Replay FIFO before taking live bytes.
                         state <= WORD_LO_ST;
@@ -1464,7 +1510,12 @@ begin
 
                   when TAIL_WAIT_MAGIC_CHECK_ST =>
 
-                     if dma_readback_reg = x"60" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"60" then
                         state <= TAIL_WAIT_STATUS_REQ_ST;
                      else
                         state <= TAIL_WAIT_MAGIC_REQ_ST;
@@ -1487,7 +1538,12 @@ begin
 
                   when TAIL_WAIT_STATUS_CHECK_ST =>
 
-                     if dma_readback_reg = x"00" then
+                     if load_abort_sync2 = '1' then
+
+                        qnice_resp_error <= C_ERR_ABORTED;
+                        state <= ERROR_ST;
+
+                     elsif dma_readback_reg = x"00" then
 
                         -- INIT finally returned. The FIFO still contains the
                         -- complete validated tail, so replay it normally.

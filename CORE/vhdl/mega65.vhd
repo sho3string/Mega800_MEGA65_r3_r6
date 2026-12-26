@@ -382,6 +382,7 @@ signal xex_dma_data_qnice         : std_logic_vector(7 downto 0);
 signal xex_dma_read_qnice         : std_logic;
 signal xex_dma_req_toggle_qnice   : std_logic;
 signal xex_core_reset_raw         : std_logic;
+signal xex_abort_main             : std_logic;   -- Help key, synchronised in xex_loader
 signal xex_core_pause_raw         : std_logic;
 
 -- Cartridge loader (Step 3)
@@ -570,6 +571,7 @@ begin
          -- Atari internal reset request. This stays inside atari800top and
          -- therefore leaves the QNICE/HPS DMA bridge alive.
          xex_reset_i            => xex_core_reset_main,
+         xex_abort_o            => xex_abort_main,
          cart1_select_i         => cart_mode_main,
 
          clk_main_speed_i     => CORE_CLK_SPEED,
@@ -1282,6 +1284,8 @@ begin
 
       dma_ack_toggle_i  => atari_dma_ack_toggle_main,
       dma_readback_i    => atari_dma_readback_main,
+
+      abort_i           => xex_abort_main,
 
       xex_loader_mode_o => xex_loader_mode_qnice,
       
